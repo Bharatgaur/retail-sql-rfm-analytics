@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_fact_customer ON fact_sales(customer_unique_id);
