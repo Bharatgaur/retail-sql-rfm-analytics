@@ -50,3 +50,13 @@ def test_every_fact_row_has_a_product(con):
 
 def test_every_fact_row_has_a_seller(con):
     assert one(con, "SELECT COUNT(*) FROM fact_sales WHERE seller_id NOT IN (SELECT seller_id FROM dim_seller)") == 0
+
+
+def test_every_customer_has_one_segment(con):
+    assert one(con, "SELECT COUNT(*) FROM customer_segments") == one(con, "SELECT COUNT(DISTINCT customer_unique_id) FROM fact_sales")
+
+
+def test_segment_revenue_matches_fact(con):
+    seg = one(con, "SELECT ROUND(SUM(monetary), 2) FROM customer_segments")
+    fact = one(con, "SELECT ROUND(SUM(price), 2) FROM fact_sales")
+    assert seg == fact
